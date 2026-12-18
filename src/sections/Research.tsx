@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import Icon from '../components/Icon'
-import ProjectCard from '../components/ProjectCard'
+import ProjectCard, { spot } from '../components/ProjectCard'
 import { hostOf } from '../components/Screenshot'
 import { Reveal, Section } from '../components/Section'
 import { areas, projects } from '../content/load'
@@ -35,7 +35,7 @@ export default function Research() {
       intro="Shipped work across AI and software engineering. Try the live apps, pick an area to filter, or browse everything below."
     >
       {live.length > 0 && (
-        <div className="mb-12">
+        <div className="mb-10">
           <p className="mb-4 flex items-center gap-2 font-mono text-xs tracking-wider text-muted uppercase">
             <span className="relative flex size-2">
               <span className="absolute inline-flex size-full animate-ping rounded-full bg-accent opacity-60 motion-reduce:hidden" />
@@ -43,41 +43,27 @@ export default function Research() {
             </span>
             Try it live · {live.length} deployed app{live.length === 1 ? '' : 's'}
           </p>
-          <ul className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
-            {live.map((p, i) => {
+          <ul className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
+            {live.map((p) => {
               const { name, tagline } = splitTitle(p.title)
               return (
-                <li key={p.slug}>
-                  <Reveal delay={Math.min(i, 5) * 0.05} className="h-full">
-                    <a
-                      href={p.links.demo}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="group flex h-full flex-col overflow-hidden rounded-xl border border-line bg-card transition hover:-translate-y-0.5 hover:border-accent/60"
-                    >
-                      {p.image && (
-                        <img
-                          src={p.image}
-                          alt={`Screenshot of the ${name} live demo`}
-                          width={1200}
-                          height={750}
-                          loading="lazy"
-                          decoding="async"
-                          className="aspect-[16/9] w-full border-b border-line object-cover object-top"
-                        />
-                      )}
-                      <span className="flex flex-1 flex-col p-3 sm:p-4">
-                        <span className="font-serif text-base leading-tight sm:text-lg">{name}</span>
-                        {tagline && <span className="mt-1 hidden text-sm text-muted sm:line-clamp-2">{tagline}</span>}
-                        <span className="mt-auto flex items-center justify-between gap-2 pt-3 font-mono text-[11px] text-muted">
-                          <span className="hidden truncate sm:inline">{hostOf(p.links.demo)}</span>
-                          <span className="inline-flex shrink-0 items-center gap-1 text-accent">
-                            Open <Icon name="external" className="size-3.5" />
-                          </span>
-                        </span>
-                      </span>
-                    </a>
-                  </Reveal>
+                <li key={p.slug} className="min-w-0">
+                  <a
+                    href={p.links.demo}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onPointerMove={spot}
+                    className="spotlight group relative flex h-full items-center gap-3 rounded-xl border border-line bg-card px-4 py-3 transition hover:-translate-y-0.5 hover:border-accent/60"
+                  >
+                    <span className="min-w-0 flex-1">
+                      <span className="block font-medium leading-tight">{name}</span>
+                      <span className="block truncate text-[13px] text-muted">{tagline || hostOf(p.links.demo)}</span>
+                    </span>
+                    <span className="grid size-8 shrink-0 place-items-center rounded-full bg-accent-soft text-accent transition group-hover:bg-accent group-hover:text-accent-ink">
+                      <Icon name="external" className="size-3.5" />
+                      <span className="sr-only">Open {name} live demo (new tab)</span>
+                    </span>
+                  </a>
                 </li>
               )
             })}

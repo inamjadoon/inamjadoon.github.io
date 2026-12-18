@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Link } from 'react-router'
+import { Link, useLocation } from 'react-router'
 import { profile } from '../content/load'
 import { navItems } from '../site'
 import Icon from './Icon'
@@ -8,13 +8,36 @@ import ThemeToggle from './ThemeToggle'
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
+  const [progress, setProgress] = useState(0)
+  const [active, setActive] = useState('')
+  const { pathname } = useLocation()
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 12)
+    const onScroll = () => {
+      setScrolled(window.scrollY > 12)
+      const max = document.documentElement.scrollHeight - window.innerHeight
+      setProgress(max > 0 ? Math.min(1, window.scrollY / max) : 0)
+    }
     onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
-  }, [])
+  }, [pathname])
+
+  // Highlight the menu item of the section in view (home page only).
+  useEffect(() => {
+    setActive('')
+    if (pathname !== '/') return
+    const seen = new Map<string, boolean>()
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => seen.set(e.target.id, e.isIntersecting))
+        setActive(navItems.find((s) => seen.get(s.id))?.id ?? '')
+      },
+      { rootMargin: '-45% 0px -50% 0px' },
+    )
+    const t = window.setTimeout(() => navItems.forEach((s) => { const el = document.getElementById(s.id); if (el) io.observe(el) }), 300)
+    return () => { window.clearTimeout(t); io.disconnect() }
+  }, [pathname])
 
   return (
     <header
@@ -35,7 +58,10 @@ export default function Navbar() {
             <Link
               key={s.id}
               to={`/#${s.id}`}
-              className="rounded-full px-3 py-1.5 text-sm text-muted transition hover:bg-accent-soft hover:text-ink"
+              aria-current={active === s.id ? 'location' : undefined}
+              className={`rounded-full px-3 py-1.5 text-sm transition hover:bg-accent-soft hover:text-ink ${
+                active === s.id ? 'bg-accent-soft text-accent' : 'text-muted'
+              }`}
             >
               {s.nav}
             </Link>
@@ -65,6 +91,12 @@ export default function Navbar() {
           </button>
         </div>
       </nav>
+      {/* Reading progress */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-x-0 bottom-[-1px] h-0.5 origin-left bg-accent transition-transform duration-150 ease-out"
+        style={{ transform: `scaleX(${progress})` }}
+      />
 
       {open && (
         <div id="mobile-menu" className="border-t border-line px-4 pt-2 pb-5 md:hidden">

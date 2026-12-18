@@ -3,7 +3,12 @@ import { Link } from 'react-router'
 import ContourField from '../components/ContourField'
 import Icon from '../components/Icon'
 import Portrait from '../components/Portrait'
-import { profile } from '../content/load'
+import { profile, projects } from '../content/load'
+import { topSkills } from '../lib/skillProof'
+
+// Most-used skills across projects (from content, never hand-typed)
+const stack = topSkills(5)
+const liveCount = projects.filter((p) => p.links.demo).length
 
 export default function Hero() {
   const reduce = useReducedMotion()
@@ -53,11 +58,55 @@ export default function Hero() {
           </motion.p>
         )}
 
-        <motion.p {...rise(0.2)} className="mt-8 max-w-xl text-lg leading-relaxed text-muted sm:text-xl">
+        <motion.p {...rise(0.2)} className="mt-6 max-w-xl text-lg leading-relaxed text-muted sm:text-xl">
           {profile.statement}
         </motion.p>
 
-        <motion.div {...rise(0.28)} className="mt-10 flex flex-wrap items-center gap-3">
+        {stack.length > 0 && (
+          <motion.div
+            {...rise(0.24)}
+            className="mt-7 max-w-xl overflow-hidden rounded-xl border border-line bg-card/80 font-mono text-[12.5px] shadow-[0_12px_30px_-22px_rgb(0_0_0/0.4)] backdrop-blur"
+          >
+            <div className="flex items-center gap-1.5 border-b border-line px-3 py-1.5 text-[10.5px] text-muted">
+              <span className="size-2 rounded-full bg-line" />
+              <span className="size-2 rounded-full bg-line" />
+              <span className="size-2 rounded-full bg-line" />
+              <span className="ml-1.5">~/{profile.handle || 'portfolio'}</span>
+            </div>
+            <dl className="space-y-1 px-3.5 py-2.5">
+              <div className="flex flex-wrap gap-x-2">
+                <dt className="text-muted">
+                  <span className="text-accent">$</span> stack
+                </dt>
+                <dd>
+                  {stack.map((s, i) => (
+                    <span key={s.name}>
+                      {i > 0 && <span className="text-muted"> · </span>}
+                      {s.name}
+                      <span className="text-muted">({s.projects.length})</span>
+                    </span>
+                  ))}
+                </dd>
+              </div>
+              {liveCount > 0 && (
+                <div className="flex flex-wrap gap-x-2">
+                  <dt className="text-muted">
+                    <span className="text-accent">$</span> deployed
+                  </dt>
+                  <dd>
+                    <a href="#research" className="text-accent hover:underline">
+                      {liveCount} live apps
+                    </a>
+                    <span className="text-muted"> · {projects.length} projects</span>
+                    <span className="ml-1 inline-block h-3.5 w-[7px] translate-y-0.5 animate-pulse bg-accent motion-reduce:animate-none" aria-hidden="true" />
+                  </dd>
+                </div>
+              )}
+            </dl>
+          </motion.div>
+        )}
+
+        <motion.div {...rise(0.28)} className="mt-8 flex flex-wrap items-center gap-3">
           <Link
             to="/#research"
             className="group inline-flex items-center gap-2 rounded-full bg-ink px-5 py-3 text-sm font-medium text-paper transition hover:bg-accent hover:text-accent-ink"
