@@ -7,7 +7,7 @@ location: Online
 international: true
 role: Developer  # TODO(inam): your role
 result: Participant  # TODO(inam): update if you placed
-project: ""  # TODO(inam): set to "veriagent" if VeriAgent was your submission
+project: veriagent
 links:
   event: https://lablab.ai/ai-hackathons/vultr-hackathon
 featured: true

@@ -1,5 +1,5 @@
 ---
-title: VeriAgent — Safe, Verifiable AI Data Agent
+title: "VeriAgent: Safe, Verifiable AI Data Agent"
 summary: Ask questions of a CSV in plain English; an LLM writes pandas code that is policy-checked, run in an isolated sandbox, auto-repaired and returned with SHA-256 provenance.
 date: "2026"
 status: completed
@@ -11,7 +11,7 @@ links:
   github: https://github.com/inamjadoon/VeriAgent
 featured: true
 order: 4
-# TODO(inam): if this was built at a hackathon, add `hackathon: <slug>` and a file in content/hackathons/
+hackathon: lablab-vultr-agent-rush-2026
 ---
 
 ## The problem
