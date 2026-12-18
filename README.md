@@ -1,6 +1,6 @@
 # inamjadoon.github.io
 
-Academic portfolio of **Inam Ullah Khan** — live at **https://inamjadoon.github.io**
+Academic portfolio of **Inam Ullah Khan** live at **https://inamjadoon.github.io**
 
 React + Vite + TypeScript + Tailwind, deployed free on GitHub Pages. All content lives in `content/` as small Markdown/JSON files, so updating the site never requires touching code.
 
