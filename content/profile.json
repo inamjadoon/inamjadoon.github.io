@@ -1,11 +1,13 @@
 {
   "name": "Inam Ullah Khan",
   "shortName": "Inam",
-  "headline": "Computer Scientist · Machine Learning · Full-Stack & Systems",
+  "alternateName": "Inam Jadoon",
+  "handle": "inamjadoon",
+  "headline": "AI & Software Engineer · Machine Learning · Full-Stack",
   "location": "Abbottabad, Pakistan",
   "statement": "I build machine-learning systems and the software around them, from satellite and sensor data to LLM agents, production APIs and digital hardware.",
   "bio": [
-    "I am a Computer Science graduate of COMSATS University Islamabad (CGPA 3.59/4.00). I like problems where a model is only useful once it is wrapped in reliable software and put in front of the people who need it.",
+    "I am Inam Ullah Khan (Inam Jadoon), an AI and software engineer and a Computer Science graduate of COMSATS University Islamabad (CGPA 3.59/4.00). I like problems where a model is only useful once it is wrapped in reliable software and put in front of the people who need it.",
     "My work spans several fields: predictive modelling and risk simulation (smartEVM), computer vision and IoT for agriculture (AgriBoost), safe and verifiable LLM agents (VeriAgent, ChartVoice), and satellite remote sensing for climate hazards (KaraGLOF, SmogWatch). In industry I have built ML pipelines as an AI intern and production Node.js APIs as a backend intern, and I am now training in digital IC design and verification with Verilog.",
     "Beyond the lab, I lead community advocacy work, including a case before the Asian Development Bank's Accountability Mechanism, and I spend my free time hiking. Both keep me focused on who technology is actually for."
   ],
@@ -18,7 +20,7 @@
     "Digital Hardware Design"
   ],
   "openTo": "",
-  "email": "inamjadoon@gmail.com",
+  "email": "inamjadoon521@gmail.com",
   "links": {
     "github": "https://github.com/inamjadoon",
     "linkedin": "https://www.linkedin.com/in/inamjadoon/",
@@ -38,7 +40,7 @@
       "label": "industry internships & training"
     },
     {
-      "value": "5",
+      "value": "6",
       "label": "international hackathons & contests"
     },
     {

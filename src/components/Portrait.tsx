@@ -10,7 +10,7 @@ export default function Portrait({ className = '', eager = false }: { className?
         {webp !== profile.photo && <source srcSet={webp} type="image/webp" />}
         <img
           src={profile.photo}
-          alt={`Portrait of ${profile.name}`}
+          alt={`Portrait of ${profile.name}${profile.alternateName ? ` (${profile.alternateName})` : ''}`}
           width={800}
           height={1000}
           loading={eager ? 'eager' : 'lazy'}

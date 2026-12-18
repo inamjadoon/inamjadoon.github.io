@@ -45,6 +45,14 @@ export default function Hero() {
           <span className="text-accent italic">{rest.join(' ')}</span>
         </motion.h1>
 
+        {(profile.alternateName || profile.handle) && (
+          <motion.p {...rise(0.16)} className="mt-4 font-mono text-xs tracking-wider text-muted">
+            {profile.alternateName && <>also known as <span className="text-ink">{profile.alternateName}</span></>}
+            {profile.alternateName && profile.handle && <span className="mx-2 text-line">·</span>}
+            {profile.handle && <>@{profile.handle}</>}
+          </motion.p>
+        )}
+
         <motion.p {...rise(0.2)} className="mt-8 max-w-xl text-lg leading-relaxed text-muted sm:text-xl">
           {profile.statement}
         </motion.p>
@@ -54,7 +62,7 @@ export default function Hero() {
             to="/#research"
             className="group inline-flex items-center gap-2 rounded-full bg-ink px-5 py-3 text-sm font-medium text-paper transition hover:bg-accent hover:text-accent-ink"
           >
-            View research
+            View projects
             <Icon name="arrow" className="size-4 transition group-hover:translate-x-0.5" />
           </Link>
           <a

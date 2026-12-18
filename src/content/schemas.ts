@@ -111,6 +111,10 @@ export const publicationSchema = z.object({
 export const profileSchema = z.object({
   name: z.string(),
   shortName: z.string(),
+  /** Other name people search for, shown subtly in the hero (e.g. "Inam Jadoon") */
+  alternateName: z.string().default(''),
+  /** Username used across GitHub/LinkedIn */
+  handle: z.string().default(''),
   headline: z.string(),
   location: z.string(),
   statement: z.string(),
