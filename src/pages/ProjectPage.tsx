@@ -1,9 +1,12 @@
 import { Link, useParams } from 'react-router'
 import DetailLayout, { AsideBlock } from '../components/DetailLayout'
 import Icon from '../components/Icon'
+import { Gallery, useLightbox } from '../components/Lightbox'
 import Screenshot, { hostOf } from '../components/Screenshot'
 import { Tag } from '../components/Section'
 import { areaName, hackathonBySlug, profile, projectBySlug, projects } from '../content/load'
+import type { Project } from '../content/schemas'
+import type { LightboxImage } from '../components/Lightbox'
 import { formatDate } from '../lib/format'
 import { splitTitle } from '../lib/title'
 import NotFound from './NotFound'
@@ -14,12 +17,23 @@ export default function ProjectPage() {
   const { slug = '' } = useParams()
   const project = projectBySlug(slug)
   if (!project) return <NotFound />
+  return <ProjectView key={project.slug} project={project} />
+}
+
+function ProjectView({ project }: { project: Project }) {
 
   const { name, tagline } = splitTitle(project.title)
   const hackathon = project.hackathon ? hackathonBySlug(project.hackathon) : undefined
   const idx = projects.indexOf(project)
   const next = projects[(idx + 1) % projects.length]
   const links = Object.entries(project.links).filter(([, v]) => v) as [keyof typeof LINK_LABELS, string][]
+  // Cover first, then the gallery, so the lightbox can step through all of them.
+  const shots: LightboxImage[] = [
+    ...(project.image ? [{ src: project.image, caption: `${name}: ${project.links.demo ? 'live demo' : 'overview'}`, alt: `Screenshot of ${name}` }] : []),
+    ...project.gallery.map((g) => ({ src: g.src, caption: g.caption, alt: g.caption ? `${name}: ${g.caption}` : `Screenshot of ${name}` })),
+  ]
+  const lightbox = useLightbox(shots)
+  const galleryOffset = project.image ? 1 : 0
 
   return (
     <>
@@ -93,12 +107,23 @@ export default function ProjectPage() {
             src={project.image}
             alt={`Screenshot of the ${name} ${project.links.demo ? 'live demo' : 'project'}`}
             href={project.links.demo || undefined}
-            host={hostOf(project.links.demo)}
+            host={hostOf(project.links.demo) || `${name.toLowerCase()} · screenshot`}
+            onOpen={() => lightbox.open(0)}
             eager
             className="mb-8"
           />
         )}
         <div className="prose" dangerouslySetInnerHTML={{ __html: project.html }} />
+
+        {project.gallery.length > 0 && (
+          <section aria-labelledby="screens-title" className="mt-12">
+            <h2 id="screens-title" className="mb-4 font-mono text-xs tracking-wider text-muted uppercase">
+              Screens · {project.gallery.length} · click to enlarge
+            </h2>
+            <Gallery images={shots.slice(galleryOffset)} offset={galleryOffset} onOpen={lightbox.open} />
+          </section>
+        )}
+        {lightbox.dialog}
 
         {next && next !== project && (
           <Link

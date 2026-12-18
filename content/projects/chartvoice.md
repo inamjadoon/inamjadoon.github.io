@@ -11,6 +11,12 @@ links:
   github: https://github.com/inamjadoon/Chart-Voice
   devpost: https://devpost.com/software/chartvoice
 hackathon: banana-hacks-2026
+image: /images/projects/chartvoice/banner.webp
+gallery:
+  - src: /images/projects/chartvoice/chart-summary.webp
+    caption: "Plain-language summary of a chart with its key numbers, read aloud on request"
+  - src: /images/projects/chartvoice/listen-to-the-chart-mobile.webp
+    caption: "Listen to the chart on mobile: move bar by bar or hear the shape as sound"
 featured: true
 order: 6
 ---

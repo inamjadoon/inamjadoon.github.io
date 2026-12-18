@@ -14,7 +14,8 @@ links:
   devpost: ""
   paper: ""
   video: ""
-image: ""                  # e.g. /images/projects/<short-name>/cover.png (put the file in public/)
+image: ""                  # cover image, shown at the top of the project page (not on the home page)
+gallery: []               # more screenshots for the project page. Easiest: python scripts/add-images.py <short-name> "My shot.png" ... then paste what it prints
 hackathon: ""              # slug of a file in content/hackathons/ if built at a hackathon
 featured: false            # true = shown on the home page
 order: 100                 # lower = earlier; leave 100 to sort by date

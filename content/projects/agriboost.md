@@ -9,6 +9,12 @@ tags: [Computer Vision, IoT, Agriculture]
 tech: [Python, CNN, Random Forest, Django, React, JavaScript, Firebase, IoT sensors]
 links:
   github: https://github.com/inamjadoon/Agriboost
+image: /images/projects/agriboost/dashboard.webp
+gallery:
+  - src: /images/projects/agriboost/sensor-readings.webp
+    caption: "Live soil and environment readings from the field sensors (Firebase)"
+  - src: /images/projects/agriboost/sign-in.webp
+    caption: "Sign-in page"
 featured: true
 order: 2
 ---

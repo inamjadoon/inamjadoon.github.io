@@ -24,6 +24,8 @@ export const projectSchema = z.object({
     .object({ github: url.optional(), demo: url.optional(), devpost: url.optional(), paper: url.optional(), video: url.optional() })
     .default({}),
   image: z.string().default(''),
+  /** Extra screenshots shown only on the project page: [{ src, caption }] */
+  gallery: z.array(z.object({ src: z.string().min(1), caption: z.string().default('') })).default([]),
   hackathon: z.string().default(''),
   featured: z.boolean().default(false),
   order: z.number().default(100),
