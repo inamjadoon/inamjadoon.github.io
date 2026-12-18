@@ -1,5 +1,5 @@
 ---
-title: SmogWatch — Crop-Burning Forecast for Lahore
+title: "SmogWatch: Crop-Burning Forecast for Lahore"
 summary: Harmonizes NASA MODIS and VIIRS fire detections into a crop-burning calendar, a 7-day burning forecast and a smoke-exposure index for Lahore.
 date: "2026"
 status: completed
@@ -11,6 +11,7 @@ links:
   github: https://github.com/inamjadoon/SmogWatch
   demo: https://smogwatch.streamlit.app/
 hackathon: nasa-space-apps-2026
+image: /images/projects/smogwatch/demo.webp
 featured: true
 order: 5
 ---

@@ -1,15 +1,16 @@
 ---
-title: KaraGLOF — Glacial Lake Outburst Flood Early-Warning System
+title: "KaraGLOF: Glacial Lake Outburst Flood Early-Warning System"
 summary: An open early-warning system that ranks the outburst-flood susceptibility of glacial lakes in Pakistan's Karakoram from 26 years of satellite and climate data, with explainable models and a live web app.
 date: "2026-11"
 status: completed
 role: Lead Developer · independent project
 areas: [eo, ml, web]
 tags: [Remote Sensing, Climate Risk, Explainable ML]
-tech: [Google Earth Engine, Landsat, Sentinel-1/2, ITS_LIVE, ERA5-Land, LightGBM, SHAP, FastAPI, React, Leaflet, GitHub Actions]
+tech: [Python, Google Earth Engine, Landsat, Sentinel-1/2, ITS_LIVE, ERA5-Land, LightGBM, SHAP, FastAPI, React, TypeScript, Leaflet, GitHub Actions]
 links:
   github: https://github.com/inamjadoon/KaraGlof
   demo: https://inamjadoon.github.io/KaraGlof/
+image: /images/projects/karaglof/demo.webp
 featured: true
 order: 3
 ---

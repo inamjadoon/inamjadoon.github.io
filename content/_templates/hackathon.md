@@ -9,7 +9,7 @@ international: true
 challenge: ""              # track / problem statement, if any
 team: [Teammate One, Teammate Two]
 role: Your role
-result: Participant        # e.g. "Winner — Best Use of AI", "Top 10", "Rank 152 / 3,000"
+result: Participant        # e.g. "Winner: Best Use of AI", "Top 10", "Rank 152 / 3,000"
 project: ""                # slug of a file in content/projects/ (optional)
 links:
   event: https://event-site.example

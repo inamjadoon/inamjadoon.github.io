@@ -1,5 +1,5 @@
 ---
-title: smartEVM — AI-Powered Project Intelligence Platform
+title: "smartEVM: AI-Powered Project Intelligence Platform"
 summary: Four Random Forest models, a Monte Carlo what-if simulator and an LLM insights agent that turn Earned Value data into early warnings about cost, schedule and quality.
 date: "2026"
 status: completed
@@ -10,6 +10,7 @@ tech: [Python, scikit-learn, FastAPI, PostgreSQL, Groq, TypeScript]
 links:
   github: https://github.com/inamjadoon/Smart-EVM
   demo: https://smart-evm-sbgx.vercel.app/
+image: /images/projects/smart-evm/demo.webp
 featured: true
 order: 1
 ---

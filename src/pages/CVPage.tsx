@@ -5,7 +5,7 @@ export default function CVPage() {
   const src = `/${profile.cv}`
   return (
     <>
-      <title>{`CV — ${profile.name}`}</title>
+      <title>{`CV | ${profile.name}`}</title>
       <div className="mx-auto max-w-5xl px-4 pt-28 pb-20 sm:px-6">
         <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
           <div>

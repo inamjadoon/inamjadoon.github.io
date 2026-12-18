@@ -65,7 +65,7 @@ export default function Honors() {
                 <div>
                   <p className="font-serif text-lg leading-snug">{r.title}</p>
                   <p className="text-sm text-muted">
-                    {[r.issuer, r.detail].filter(Boolean).join(' — ')}
+                    {[r.issuer, r.detail].filter(Boolean).join(' · ')}
                   </p>
                 </div>
                 <div className="flex items-center gap-4 sm:justify-end">

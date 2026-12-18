@@ -1,5 +1,5 @@
 ---
-title: UARTSim — UART Peripheral Simulator in C++
+title: "UARTSim: UART Peripheral Simulator in C++"
 summary: A software model of a UART peripheral with memory-mapped registers, circular FIFO buffers and interrupt-style callbacks, built as a hardware–software co-design capstone.
 date: "2026"
 status: completed

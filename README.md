@@ -34,6 +34,12 @@ Profile text, links, photo and headline numbers: `content/profile.json`. Skills:
 **New CV:** put it in the root as `Inam__CV.pdf` (never committed), then run `python scripts/redact-cv.py` to create the public, phone-free `public/cv.pdf`.
 **New photo:** `python scripts/process-photo.py path/to/photo.jpg`.
 
+## Search engines
+- Each project/hackathon page gets its own title, description and share tags at build time (`scripts/postbuild.ts`), plus `sitemap.xml` and `robots.txt`.
+- Google Search Console: property `https://inamjadoon.github.io/`, verified by `public/google1037b8e9b9d4f658.html` (keep this file). Sitemap: `sitemap.xml`.
+- After adding a project: push, then in Search Console use URL inspection → Request indexing for the new page.
+- Share image: `python scripts/make-og.py` → `public/og.png`.
+
 ## Deploy (one-time setup)
 1. Create a **public** repo named exactly `inamjadoon.github.io` on GitHub.
 2. Push this folder to it (`main` branch).

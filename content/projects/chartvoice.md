@@ -1,5 +1,5 @@
 ---
-title: ChartVoice — Hear, Read and Check the Numbers in a Chart
+title: "ChartVoice: Hear, Read and Check the Numbers in a Chart"
 summary: Turns a picture of a bar, line or pie chart into a plain-language summary, a data table, speech and sound, for people who can't see or struggle to read charts.
 date: "2026"
 status: completed

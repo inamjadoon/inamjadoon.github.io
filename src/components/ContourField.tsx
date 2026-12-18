@@ -234,13 +234,13 @@ export default function ContourField({ className = '' }: { className?: string })
         }`}
       >
         <div>
-          LAT <span className="text-ink">{readout?.lat ?? '—'}°N</span>
+          LAT <span className="text-ink">{readout?.lat ?? '--'}°N</span>
         </div>
         <div>
-          LON <span className="text-ink">{readout?.lon ?? '—'}°E</span>
+          LON <span className="text-ink">{readout?.lon ?? '--'}°E</span>
         </div>
         <div>
-          ELEV <span className="text-accent">{readout?.elev ?? '—'} m</span>
+          ELEV <span className="text-accent">{readout?.elev ?? '--'} m</span>
         </div>
       </div>
     </div>

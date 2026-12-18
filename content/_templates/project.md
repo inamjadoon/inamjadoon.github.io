@@ -1,6 +1,6 @@
 ---
 # Copy to content/projects/<short-name>.md — the file name becomes the page URL (/projects/<short-name>)
-title: Project Name — One-line Hook
+title: "Project Name: One-line Hook"   # quotes needed because of the colon
 summary: One or two sentences shown on the card. What it does and why it matters.
 date: "2027-03"            # "YYYY", "YYYY-MM" or "YYYY-MM-DD"
 status: completed          # completed | ongoing

@@ -19,7 +19,7 @@ export default function HackathonPage() {
 
   return (
     <>
-      <title>{`${h.title} — ${profile.name}`}</title>
+      <title>{`${h.title} | ${profile.name}`}</title>
       <DetailLayout
         back={{ to: '/#competitions', label: 'All hackathons & competitions' }}
         kicker={

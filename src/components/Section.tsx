@@ -2,7 +2,7 @@ import { motion, useReducedMotion } from 'motion/react'
 import type { ReactNode } from 'react'
 import { sectionIndex, sections } from '../site'
 
-/** Home-page section with the "01 — Label" mono index and a serif title. */
+/** Home-page section with the "01 · Label" mono index and a serif title. */
 export function Section({
   id,
   title,

@@ -1,12 +1,12 @@
 ---
-title: AgriBoost — AI + IoT Smart Agriculture Platform
+title: "AgriBoost: AI + IoT Smart Agriculture Platform"
 summary: Final-year project that diagnoses sugarcane leaf disease with a CNN and recommends fertilizer from live IoT soil sensors. Ranked in the top 3% of departmental final-year projects.
 date: "2026-01"
 status: completed
 role: Full-Stack & ML Developer · Final Year Project
 areas: [cv, ml, hw, web]   
 tags: [Computer Vision, IoT, Agriculture]
-tech: [CNN, Random Forest, Django, React, Firebase, IoT sensors]
+tech: [Python, CNN, Random Forest, Django, React, JavaScript, Firebase, IoT sensors]
 links:
   github: https://github.com/inamjadoon/Agriboost
 featured: true
