@@ -10,13 +10,32 @@ export default function ProjectCard({ project }: { project: Project }) {
   const { name, tagline } = splitTitle(project.title)
 
   return (
-    <article className="group relative flex h-full flex-col rounded-2xl border border-line bg-card p-6 transition duration-300 hover:-translate-y-1 hover:border-accent/50 hover:shadow-[0_18px_40px_-24px_rgb(0_0_0/0.35)]">
+    <article className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-card transition duration-300 hover:-translate-y-1 hover:border-accent/50 hover:shadow-[0_18px_40px_-24px_rgb(0_0_0/0.35)]">
+      {project.image && (
+        <div className="relative overflow-hidden border-b border-line bg-paper">
+          <img
+            src={project.image}
+            alt={`Screenshot of ${name}`}
+            width={1200}
+            height={750}
+            loading="lazy"
+            decoding="async"
+            className="aspect-[16/9] w-full object-cover object-top transition duration-500 group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+          />
+          {project.links.demo && (
+            <span className="absolute top-3 left-3 inline-flex items-center gap-1.5 rounded-full bg-ink/85 px-2.5 py-1 font-mono text-[10.5px] tracking-wider text-paper uppercase backdrop-blur">
+              <span className="size-1.5 rounded-full bg-accent" /> Live
+            </span>
+          )}
+        </div>
+      )}
+      <div className="flex flex-1 flex-col p-6">
       <div className="mb-5 flex flex-wrap items-center gap-2 font-mono text-[11px] text-muted uppercase">
         <span>{formatDate(project.date)}</span>
         <span className="text-line">/</span>
         <span className="text-accent">{areaName(project.areas[0])}</span>
         {project.status === 'ongoing' && <Tag tone="amber">ongoing</Tag>}
-        {project.links.demo && <Tag tone="accent">live</Tag>}
+        {project.links.demo && !project.image && <Tag tone="accent">live</Tag>}
       </div>
 
       <h3 className="font-serif text-2xl leading-tight font-medium tracking-tight">
@@ -52,6 +71,7 @@ export default function ProjectCard({ project }: { project: Project }) {
             Details <Icon name="arrow" className="size-3.5 transition group-hover:translate-x-0.5" />
           </span>
         </div>
+      </div>
       </div>
     </article>
   )

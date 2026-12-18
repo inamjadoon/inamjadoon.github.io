@@ -1,8 +1,13 @@
 import { useState } from 'react'
+import Icon from '../components/Icon'
 import ProjectCard from '../components/ProjectCard'
+import { hostOf } from '../components/Screenshot'
 import { Reveal, Section } from '../components/Section'
 import { areas, projects } from '../content/load'
 import { splitTitle } from '../lib/title'
+
+// Projects with a live demo, shown first so visitors can try them.
+const live = projects.filter((p) => p.links.demo)
 
 // Only areas that have at least one project are shown.
 const usedAreas = areas
@@ -26,9 +31,61 @@ export default function Research() {
   return (
     <Section
       id="research"
-      title="Research areas & projects"
-      intro="My work crosses several fields. Pick an area to see the projects behind it, or browse everything below."
+      title="Work I have built and shipped"
+      intro="Shipped work across AI and software engineering. Try the live apps, pick an area to filter, or browse everything below."
     >
+      {live.length > 0 && (
+        <div className="mb-12">
+          <p className="mb-4 flex items-center gap-2 font-mono text-xs tracking-wider text-muted uppercase">
+            <span className="relative flex size-2">
+              <span className="absolute inline-flex size-full animate-ping rounded-full bg-accent opacity-60 motion-reduce:hidden" />
+              <span className="relative inline-flex size-2 rounded-full bg-accent" />
+            </span>
+            Try it live · {live.length} deployed app{live.length === 1 ? '' : 's'}
+          </p>
+          <ul className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+            {live.map((p, i) => {
+              const { name, tagline } = splitTitle(p.title)
+              return (
+                <li key={p.slug}>
+                  <Reveal delay={Math.min(i, 5) * 0.05} className="h-full">
+                    <a
+                      href={p.links.demo}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="group flex h-full flex-col overflow-hidden rounded-xl border border-line bg-card transition hover:-translate-y-0.5 hover:border-accent/60"
+                    >
+                      {p.image && (
+                        <img
+                          src={p.image}
+                          alt={`Screenshot of the ${name} live demo`}
+                          width={1200}
+                          height={750}
+                          loading="lazy"
+                          decoding="async"
+                          className="aspect-[16/9] w-full border-b border-line object-cover object-top"
+                        />
+                      )}
+                      <span className="flex flex-1 flex-col p-3 sm:p-4">
+                        <span className="font-serif text-base leading-tight sm:text-lg">{name}</span>
+                        {tagline && <span className="mt-1 hidden text-sm text-muted sm:line-clamp-2">{tagline}</span>}
+                        <span className="mt-auto flex items-center justify-between gap-2 pt-3 font-mono text-[11px] text-muted">
+                          <span className="hidden truncate sm:inline">{hostOf(p.links.demo)}</span>
+                          <span className="inline-flex shrink-0 items-center gap-1 text-accent">
+                            Open <Icon name="external" className="size-3.5" />
+                          </span>
+                        </span>
+                      </span>
+                    </a>
+                  </Reveal>
+                </li>
+              )
+            })}
+          </ul>
+        </div>
+      )}
+
+      <p className="mb-4 font-mono text-xs tracking-wider text-muted uppercase">Browse by area</p>
       <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {usedAreas.map((a, i) => (
           <li key={a.id}>

@@ -26,3 +26,4 @@ dist-ssr
 # Original CV contains the phone number; only the redacted public/cv.pdf is published
 Inam__CV.pdf
 .claude/settings.local.json
+public/images/projects/*/demo.png

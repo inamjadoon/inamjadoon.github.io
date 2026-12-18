@@ -16,7 +16,7 @@ type Section = { id: string; label: string; nav?: string; show: boolean }
  */
 export const sections: Section[] = [
   { id: 'about', label: 'About', show: true },
-  { id: 'research', label: 'Research & Projects', nav: 'Projects', show: true },
+  { id: 'research', label: 'Projects', nav: 'Projects', show: true },
   { id: 'publications', label: 'Publications', nav: 'Publications', show: publications.length > 0 },
   { id: 'experience', label: 'Experience & Education', nav: 'Experience', show: experience.length + education.length > 0 },
   { id: 'competitions', label: 'Hackathons & Competitions', nav: 'Hackathons', show: hackathons.length > 0 },

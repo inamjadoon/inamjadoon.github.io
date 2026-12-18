@@ -1,6 +1,7 @@
 import { Link, useParams } from 'react-router'
 import DetailLayout, { AsideBlock } from '../components/DetailLayout'
 import Icon from '../components/Icon'
+import Screenshot, { hostOf } from '../components/Screenshot'
 import { Tag } from '../components/Section'
 import { areaName, hackathonBySlug, profile, projectBySlug, projects } from '../content/load'
 import { formatDate } from '../lib/format'
@@ -22,7 +23,7 @@ export default function ProjectPage() {
 
   return (
     <>
-      <title>{`${name} — ${profile.name}`}</title>
+      <title>{`${name} | ${profile.name}`}</title>
       <meta name="description" content={project.summary} />
       <DetailLayout
         back={{ to: '/#research', label: 'All projects' }}
@@ -87,7 +88,16 @@ export default function ProjectPage() {
         }
       >
         <p className="mb-8 text-xl leading-relaxed text-ink/90">{project.summary}</p>
-        {project.image && <img src={project.image} alt={`${name} screenshot`} className="mb-8 rounded-xl border border-line" />}
+        {project.image && (
+          <Screenshot
+            src={project.image}
+            alt={`Screenshot of the ${name} ${project.links.demo ? 'live demo' : 'project'}`}
+            href={project.links.demo || undefined}
+            host={hostOf(project.links.demo)}
+            eager
+            className="mb-8"
+          />
+        )}
         <div className="prose" dangerouslySetInnerHTML={{ __html: project.html }} />
 
         {next && next !== project && (
